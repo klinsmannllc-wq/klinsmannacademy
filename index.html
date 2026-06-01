@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KLINSMANN ACADEMY | Portal Élite de Electricidad</title>
+    <!-- Tailwind CSS para Estilos de Alta Calidad -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tipografía Corporativa -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0F223D',
+                            light: '#1B355A',
+                            dark: '#081426'
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#E5C158',
+                            dark: '#B08E22'
+                        }
+                    },
+                    fontFamily: { sans: ['Lato', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { -webkit-tap-highlight-color: transparent; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .active-tab { border-bottom: 3px solid #D4AF37; color: white; background: rgba(255, 255, 255, 0.05); }
+        .active-week { border-color: #D4AF37 !important; background-color: #1B355A !important; }
+        .glass-panel { background: rgba(15, 34, 61, 0.75); backdrop-filter: blur(12px); }
+        @keyframes electron-flow-animation {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .electron-anim { animation: electron-flow-animation var(--flow-speed, 1.5s) linear infinite; }
+    </style>
+</head>
+<body class="bg-[#081426] text-white font-sans min-h-screen flex flex-col selection:bg-gold selection:text-black pb-20 sm:pb-0">
+
+    <!-- BANNER DE CONVERSIÓN PREMIUM ($299) -->
+    <div id="promo-banner" class="bg-gold text-black font-semibold text-center py-2 px-4 flex flex-col sm:flex-row justify-center items-center gap-3 shadow-md z-30 relative">
+        <span class="text-xs sm:text-sm tracking-wide">
+            ⚡ <strong>PROGRAMA OFICIAL DE CERTIFICACIÓN:</strong> Obtén tu licencia técnica avalada bajo la norma NEC por un precio único de <strong>$299 USD</strong>.
+        </span>
+        <button onclick="openCheckoutModal()" class="bg-black hover:bg-gray-950 text-gold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full font-black transition-all transform hover:scale-105 shadow">
+            Inscribirse al Programa
+        </button>
+    </div>
+
+    <!-- HEADER PREMIUM -->
+    <header class="sticky top-0 z-40 bg-navy/95 border-b border-slate-800 p-4 flex flex-col sm:flex-row justify-between items-center gap-4 shadow-2xl backdrop-blur-md">
+        <div class="flex items-center gap-3">
+            <!-- Monograma K Premium -->
+            <div class="w-10 h-10 border-2 border-gold rounded-lg flex items-center justify-center font-black bg-navy shadow-[0_0_15px_rgba(212,175,55,0.2)]">
+                <span class="text-white text-lg">K</span>
+            </div>
+            <div>
+                <h1 class="text-sm font-black tracking-wider uppercase leading-none">Klinsmann</h1>
+                <p class="text-[8px] text-gold tracking-widest font-bold">ACADEMY</p>
+            </div>
+        </div>
+
+        <!-- Progreso del Alumno -->
+        <div class="flex items-center gap-4 text-xs">
+            <span class="text-slate-400">Progreso de Formación: <strong id="progress-indicator" class="text-white">1 / 12 Módulos</strong></span>
+            <div class="w-24 sm:w-32 bg-slate-800 h-2 rounded-full overflow-hidden border border-slate-700">
+                <div id="progress-bar" class="bg-gold h-full transition-all duration-500" style="width: 8.33%"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ÁREA DE CONTENIDO PRINCIPAL -->
+    <main class="max-w-7xl mx-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow w-full">
+        
+        <!-- COLUMNA IZQUIERDA: ROADMAP Y SELECTOR DE SEMANAS -->
+        <div class="lg:col-span-4 bg-navy-light/40 border border-slate-800/80 rounded-2xl p-4 shadow-xl backdrop-blur-sm self-start space-y-4">
+            <div class="flex justify-between items-center pb-2 border-b border-slate-800">
+                <h2 class="font-black text-sm tracking-wider uppercase text-slate-400">Plan de Estudios</h2>
+                <span class="text-[9px] bg-gold/10 text-gold px-2 py-0.5 rounded border border-gold/20 font-black">NIVEL ÉLITE</span>
+            </div>
+
+            <!-- Selector de Meses -->
+            <div class="grid grid-cols-3 gap-1.5">
+                <button id="btn-m1" onclick="switchMonth(1)" class="active-m py-2 px-1 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all border border-gold bg-gold text-black">Mes 1</button>
+                <button id="btn-m2" onclick="switchMonth(2)" class="py-2 px-1 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all border border-transparent bg-slate-900 text-slate-400 hover:text-white">Mes 2</button>
+                <button id="btn-m3" onclick="switchMonth(3)" class="py-2 px-1 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all border border-transparent bg-slate-900 text-slate-400 hover:text-white">Mes 3</button>
+            </div>
+
+            <!-- Contenedor dinámico de semanas -->
+            <div id="weeks-list" class="space-y-2">
+                <!-- Inyectado por JS -->
+            </div>
+        </div>
+
+        <!-- COLUMNA DERECHA: ENTORNO ACADÉMICO -->
+        <div class="lg:col-span-8 space-y-6">
+            
+            <!-- Encabezado de la semana activa -->
+            <div class="bg-navy-light/30 border border-slate-800/80 p-5 rounded-2xl shadow-xl">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-800 pb-3 mb-3">
+                    <div>
+                        <span id="active-week-label" class="text-[9px] font-black text-gold uppercase tracking-widest bg-gold/10 px-2.5 py-1 rounded-full border border-gold/20">Semana 1</span>
+                        <h2 id="active-week-title" class="text-xl font-black mt-1 text-white">Física Eléctrica y Circuitos</h2>
+                    </div>
+                    <span class="text-[10px] text-slate-400 font-bold bg-slate-900/60 px-3 py-1 rounded border border-slate-800">Código de Referencia: NEC Art. 210</span>
+                </div>
+                <p id="active-week-objective" class="text-xs sm:text-sm text-slate-300 leading-relaxed font-medium"></p>
+            </div>
+
+            <!-- Pestañas de Navegación del Módulo (Tabs) -->
+            <div class="flex border-b border-slate-800 bg-slate-950/40 p-1 rounded-xl">
+                <button id="tab-btn-theory" onclick="setTab('theory')" class="flex-1 py-3 text-center rounded-lg text-xs font-bold tracking-wider uppercase transition-all flex items-center justify-center gap-2 active-tab">
+                    Teoría Detallada
+                </button>
+                <button id="tab-btn-practice" onclick="setTab('practice')" class="flex-1 py-3 text-center rounded-lg text-xs font-bold tracking-wider uppercase transition-all flex items-center justify-center gap-2 text-slate-400 hover:text-white">
+                    Laboratorio Práctico
+                </button>
+                <button id="tab-btn-exam" onclick="setTab('exam')" class="flex-1 py-3 text-center rounded-lg text-xs font-bold tracking-wider uppercase transition-all flex items-center justify-center gap-2 text-slate-400 hover:text-white">
+                    Control de Calidad
+                </button>
+            </div>
+
+            <!-- TAB 1: TEORÍA DETALLADA -->
+            <div id="tab-theory" class="space-y-4">
+                <!-- Se llena dinámicamente con texto técnico de alta calidad -->
+            </div>
+
+            <!-- TAB 2: LABORATORIO PRÁCTICO -->
+            <div id="tab-practice" class="hidden">
+                <!-- SIMULADOR SEMANA 1 -->
+                <div id="sim-container-1" class="hidden bg-navy-light/30 border border-slate-800 p-5 rounded-2xl space-y-4">
+                    <h3 class="font-black text-sm text-gold uppercase tracking-wider">Laboratorio de Variables: Ley de Ohm y Watt</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Manipula los parámetros del sistema para ver cómo afecta la carga del circuito en tiempo real bajo las fórmulas fundamentales: $I = \frac{V}{R}$ y $P = V \cdot I$.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-navy p-4 rounded-xl border border-slate-800 space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1">
+                                    <span>Tensión (V)</span>
+                                    <span id="lbl-sim1-v" class="text-gold">120 V</span>
+                                </div>
+                                <input id="slider-sim1-v" type="range" min="12" max="240" value="120" oninput="runSim1()" class="w-full h-1.5 bg-slate-800 rounded appearance-none cursor-pointer accent-gold">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1">
+                                    <span>Resistencia del Elemento (R)</span>
+                                    <span id="lbl-sim1-r" class="text-gold">15 Ω</span>
+                                </div>
+                                <input id="slider-sim1-r" type="range" min="5" max="100" value="15" oninput="runSim1()" class="w-full h-1.5 bg-slate-800 rounded appearance-none cursor-pointer accent-gold">
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 flex flex-col justify-between space-y-2">
+                            <div class="space-y-1.5 text-xs font-semibold">
+                                <div class="flex justify-between pb-1 border-b border-slate-800">
+                                    <span class="text-slate-400">Intensidad Resultante (I):</span>
+                                    <span id="val-sim1-i" class="text-gold font-bold">8.00 Amperios</span>
+                                </div>
+                                <div class="flex justify-between pb-1 border-b border-slate-800">
+                                    <span class="text-slate-400">Potencia de Consumo (P):</span>
+                                    <span id="val-sim1-p" class="text-red-400 font-bold">960 Watts</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Calibre de Cable Recomendado:</span>
+                                    <span id="val-sim1-wire" class="text-green-400 font-bold">14 AWG (15A Max)</span>
+                                </div>
+                            </div>
+                            <!-- Visualizador de flujo de electrones -->
+                            <div class="bg-navy p-2 rounded-lg border border-slate-800 text-center">
+                                <span class="text-[9px] uppercase font-bold text-slate-500 tracking-wider">Simulación de Flujo de Electrones</span>
+                                <div class="h-6 mt-1.5 relative overflow-hidden bg-black rounded flex items-center justify-around">
+                                    <div id="electron-line" class="flex justify-around w-full">
+                                        <div class="w-2.5 h-2.5 bg-sky-400 rounded-full shadow-[0_0_8px_rgba(56,189,248,0.8)]"></div>
+                                        <div class="w-2.5 h-2.5 bg-sky-400 rounded-full shadow-[0_0_8px_rgba(56,189,248,0.8)]"></div>
+                                        <div class="w-2.5 h-2.5 bg-sky-400 rounded-full shadow-[0_0_8px_rgba(56,189,248,0.8)]"></div>
+                                        <div class="w-2.5 h-2.5 bg-sky-400 rounded-full shadow-[0_0_8px_rgba(56,189,248,0.8)]"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SIMULADOR SEMANA 2 -->
+                <div id="sim-container-2" class="hidden bg-navy-light/30 border border-slate-800 p-5 rounded-2xl space-y-4">
+                    <h3 class="font-black text-sm text-gold uppercase tracking-wider">Práctica de Seguridad LOTO (Bloqueo / Etiquetado)</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Antes de intervenir el cableado, debes cumplir estrictamente con los 4 pasos del protocolo de seguridad industrial.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-navy p-4 rounded-xl border border-slate-800 space-y-2">
+                            <span class="text-[10px] font-bold text-gold uppercase tracking-widest block mb-1">EPP Requerido</span>
+                            <button id="btn-epp-g" onclick="toggleEpp('g')" class="w-full text-left py-2.5 px-3 rounded bg-slate-800 text-xs border border-slate-700 flex justify-between items-center transition-all">
+                                <span>Guantes Dieléctricos 1000V</span>
+                                <span id="lbl-epp-g" class="text-slate-500 font-bold">NO COLOCADO</span>
+                            </button>
+                            <button id="btn-epp-b" onclick="toggleEpp('b')" class="w-full text-left py-2.5 px-3 rounded bg-slate-800 text-xs border border-slate-700 flex justify-between items-center transition-all">
+                                <span>Calzado Aislante</span>
+                                <span id="lbl-epp-b" class="text-slate-500 font-bold">NO COLOCADO</span>
+                            </button>
+                            <button id="btn-epp-l" onclick="toggleEpp('l')" class="w-full text-left py-2.5 px-3 rounded bg-slate-800 text-xs border border-slate-700 flex justify-between items-center transition-all">
+                                <span>Gafas de Seguridad Contra Impacto</span>
+                                <span id="lbl-epp-l" class="text-slate-500 font-bold">NO COLOCADO</span>
+                            </button>
+                        </div>
+
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
+                            <span class="text-[10px] font-bold text-gold uppercase tracking-widest block mb-2">Protocolo de Desconexión</span>
+                            <div id="loto-steps-panel" class="space-y-2 text-xs text-slate-400">
+                                <p class="italic text-center py-4">Colócate todo tu Equipo de Protección Personal (EPP) para activar la secuencia de bloqueo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SIMULADOR SEMANA 3 -->
+                <div id="sim-container-3" class="hidden bg-navy-light/30 border border-slate-800 p-5 rounded-2xl space-y-4">
+                    <h3 class="font-black text-sm text-gold uppercase tracking-wider">Laboratorio Práctico de Cableado de Tomacorrientes (Outlets)</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Conecta de forma precisa los cables de la fuente en los bornes de tornillo correspondientes. Respeta las reglas de polaridad del NEC para evitar un cortocircuito.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Interfaz Visual Outlet -->
+                        <div class="bg-navy p-4 rounded-xl border border-slate-800 flex flex-col items-center justify-center relative min-h-[220px]">
+                            <!-- Receptáculo Dúplex -->
+                            <div class="w-32 bg-slate-900 border-4 border-slate-800 rounded-2xl p-4 shadow-xl space-y-4 relative">
+                                <div class="flex justify-around">
+                                    <div id="outlet-n-sup" class="w-2.5 h-6 bg-black border border-slate-700 rounded transition-colors"></div>
+                                    <div id="outlet-f-sup" class="w-2.5 h-4.5 bg-black border border-slate-700 rounded transition-colors"></div>
+                                </div>
+                                <div class="flex justify-around">
+                                    <div id="outlet-n-inf" class="w-2.5 h-6 bg-black border border-slate-700 rounded transition-colors"></div>
+                                    <div id="outlet-f-inf" class="w-2.5 h-4.5 bg-black border border-slate-700 rounded transition-colors"></div>
+                                </div>
+                                <div class="flex justify-center">
+                                    <div id="outlet-t" class="w-3.5 h-3.5 bg-black border border-slate-700 rounded-full transition-colors"></div>
+                                </div>
+                            </div>
+                            <span class="absolute top-4 left-4 text-[8px] bg-slate-850 px-1.5 py-0.5 rounded font-black border border-slate-700">Tornillo Plateado<br>(Neutro)</span>
+                            <span class="absolute top-4 right-4 text-[8px] bg-slate-850 px-1.5 py-0.5 rounded font-black border border-slate-700 text-right">Tornillo Bronce<br>(Fase)</span>
+                        </div>
+
+                        <!-- Selector de Cables -->
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <span class="text-[10px] font-bold text-gold uppercase tracking-widest block mb-1">Panel de Control de Conductores</span>
+                                <button id="btn-wire-f" onclick="toggleWire('f')" class="w-full text-left py-2 px-3 rounded bg-slate-800 text-xs border border-slate-700 flex justify-between items-center transition-all">
+                                    <span>Conectar Cable Negro (Fase)</span>
+                                    <span id="lbl-wire-f" class="text-slate-500 font-bold">DESCONECTADO</span>
+                                </button>
+                                <button id="btn-wire-n" onclick="toggleWire('n')" class="w-full text-left py-2 px-3 rounded bg-slate-800 text-xs border border-slate-700 flex justify-between items-center transition-all">
+                                    <span>Conectar Cable Blanco (Neutro)</span>
+                                    <span id="lbl-wire-n" class="text-slate-500 font-bold">DESCONECTADO</span>
+                                </button>
+                                <button id="btn-wire-t" onclick="toggleWire('t')" class="w-full text-left py-2 px-3 rounded bg-slate-800 text-xs border border-slate-700 flex justify-between items-center transition-all">
+                                    <span>Conectar Cable Verde (Tierra)</span>
+                                    <span id="lbl-wire-t" class="text-slate-500 font-bold">DESCONECTADO</span>
+                                </button>
+                            </div>
+                            <div class="pt-3 border-t border-slate-800 mt-3 space-y-2">
+                                <div class="flex gap-2">
+                                    <button onclick="checkWiring()" class="flex-grow bg-gold text-navy text-[11px] font-black py-2 rounded uppercase transition-all hover:bg-gold-light">Verificar</button>
+                                    <button onclick="resetWiringSim()" class="bg-slate-800 text-slate-300 text-[11px] font-bold px-3 py-2 rounded uppercase hover:bg-slate-700 transition-all">Reiniciar</button>
+                                </div>
+                                <div id="sim3-feedback" class="hidden p-2 rounded text-[10px] text-center font-bold border"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SIMULADOR SEMANA 4 -->
+                <div id="sim-container-4" class="hidden bg-navy-light/30 border border-slate-800 p-5 rounded-2xl space-y-4">
+                    <h3 class="font-black text-sm text-gold uppercase tracking-wider">Simulador de Falla a Tierra y Disparo GFCI</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">El GFCI detecta el desbalance de corriente entre la Fase y el Neutro. Genera una fuga a tierra (falla) para verificar si el disyuntor se activa automáticamente según los parámetros de la norma (entre $4\text{ mA}$ y $6\text{ mA}$).</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-navy p-4 rounded-xl border border-slate-800 space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1">
+                                    <span>Fuga de Corriente (Falla a Tierra)</span>
+                                    <span id="lbl-sim4-mA" class="text-red-400 font-black">0 mA</span>
+                                </div>
+                                <input id="slider-sim4" type="range" min="0" max="10" value="0" oninput="runSim4()" class="w-full h-1.5 bg-slate-800 rounded appearance-none cursor-pointer accent-red-500">
+                            </div>
+                            <button id="btn-sim4-reset" onclick="resetSim4()" class="w-full bg-slate-800 border border-slate-700 hover:bg-slate-700 text-xs font-black py-2 rounded uppercase tracking-wider transition-all">Pulsar Botón de RESET (GFCI)</button>
+                        </div>
+
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
+                            <div class="space-y-2 text-xs">
+                                <div class="flex justify-between border-b border-slate-800 pb-1">
+                                    <span class="text-slate-400">Estado del Receptáculo:</span>
+                                    <span id="val-sim4-status" class="text-green-400 font-bold uppercase">Energizado (Normal)</span>
+                                </div>
+                                <div class="flex justify-between border-b border-slate-800 pb-1">
+                                    <span class="text-slate-400">Solenoide de Disparo Interno:</span>
+                                    <span id="val-sim4-coil" class="text-slate-500 font-bold uppercase">Inactivo</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Tiempo de Respuesta Est.:</span>
+                                    <span id="val-sim4-time" class="text-slate-400 font-bold">N/A</span>
+                                </div>
+                            </div>
+                            <div id="sim4-status-box" class="p-3 bg-green-950/40 border border-green-800 text-green-300 rounded text-center text-[10px] font-bold mt-3">
+                                ✓ No se registran fallas de derivación en el circuito.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SIMULADOR GENERAL DE DIAGNÓSTICO INTELIGENTE (POTENCIADO POR IA DE GEMINI) -->
+                <div id="sim-container-advanced" class="hidden bg-navy-light/30 border border-slate-800 p-5 rounded-2xl space-y-4">
+                    <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+                        <h3 class="font-black text-sm text-gold uppercase tracking-wider flex items-center gap-1.5">
+                            <span>✨</span> Diagnóstico Técnico Inteligente con IA
+                        </h3>
+                        <span class="text-[9px] bg-red-900/20 text-red-400 border border-red-800/30 px-2 py-0.5 rounded font-black">CASO DE CAMPO</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        ¿Quieres entrenarte como un Electricista Élite de verdad? Genera un desafío técnico personalizado de diagnóstico y falla residencial para la materia de esta semana. Plantea tu propuesta de reparación y nuestra IA la auditará según la norma NEC.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex gap-2 flex-wrap">
+                            <button id="btn-generate-challenge" onclick="generateAiChallenge()" class="bg-gold text-navy font-black text-xs px-4 py-2.5 rounded-lg uppercase tracking-wider transition-all hover:bg-gold-light flex items-center gap-1.5 shadow-md shadow-gold/10">
+                                Generar Caso Técnico ✨
+                            </button>
+                            <button onclick="clearAiChallenge()" class="bg-slate-800 text-slate-300 text-xs font-bold px-3 py-2.5 rounded-lg uppercase hover:bg-slate-700 transition-all">
+                                Reiniciar
+                            </button>
+                        </div>
+                        
+                        <div id="ai-challenge-box" class="hidden p-4 bg-slate-950 border border-slate-800 rounded-xl space-y-4">
+                            <div class="border-b border-slate-800 pb-2">
+                                <span class="text-[9px] text-slate-400 uppercase tracking-widest font-black">Informe del Fallo</span>
+                                <p id="ai-challenge-text" class="text-xs text-slate-200 leading-relaxed italic mt-1"></p>
+                            </div>
+                            
+                            <div class="space-y-1.5">
+                                <label class="text-[9px] font-bold text-slate-400 block uppercase tracking-wider">Tu Propuesta de Diagnóstico y Reparación</label>
+                                <textarea id="ai-challenge-solution" rows="4" placeholder="Explica paso a paso qué pruebas harías con tu multímetro o herramientas, qué norma del NEC aplica y cómo solucionarías la falla con seguridad..." class="w-full bg-navy border border-slate-800 rounded-lg p-3 text-xs text-white focus:border-gold outline-none resize-none"></textarea>
+                            </div>
+                            
+                            <button id="btn-eval-solution" onclick="evaluateAiSolution()" class="w-full bg-white/5 border border-white/20 hover:bg-white/10 text-white font-bold text-xs py-2.5 rounded-lg uppercase tracking-wider transition-all flex items-center justify-center gap-1.5">
+                                Auditar Solución con IA ✨
+                            </button>
+                            
+                            <div id="ai-challenge-feedback" class="hidden p-4 bg-navy-light/40 border border-gold/20 rounded-xl text-xs space-y-2">
+                                <!-- Retroalimentación de la IA -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: CONTROL DE CALIDAD (EXÁMENES ESTRICTOS) -->
+            <div id="tab-exam" class="hidden bg-navy-light/30 border border-slate-800 p-5 rounded-2xl space-y-6">
+                <div class="border-b border-slate-800 pb-3">
+                    <h3 class="font-black text-sm text-gold uppercase tracking-wider">Control de Calidad: Certificación</h3>
+                    <p class="text-xs text-slate-400 mt-1">Debes obtener la calificación perfecta (100%) para certificar tu competencia en esta sección y habilitar el siguiente módulo del curso.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Pregunta -->
+                    <p id="exam-question" class="text-xs sm:text-sm text-slate-200 font-bold bg-slate-950 p-4 border border-slate-850 rounded-xl leading-relaxed"></p>
+                    
+                    <!-- Contenedor de opciones -->
+                    <div id="exam-options-box" class="space-y-2">
+                        <!-- JS inyectará las opciones -->
+                    </div>
+
+                    <!-- Botón de Envío -->
+                    <div id="exam-action-box">
+                        <button id="btn-submit-exam" onclick="submitExam()" disabled class="w-full bg-gold disabled:bg-slate-800 disabled:text-slate-600 disabled:border-transparent text-navy text-xs font-black py-3 rounded-xl uppercase tracking-wider transition-all">Enviar Examen de Calidad</button>
+                    </div>
+
+                    <!-- Feedback de respuesta -->
+                    <div id="exam-feedback" class="hidden p-4 rounded-xl text-center space-y-2 border text-xs"></div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- CHAT TUTOR IA FLOTANTE (GEMINI-POWERED) -->
+    <div id="ai-tutor-widget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        <!-- Botón flotante -->
+        <button id="ai-tutor-floating-btn" onclick="toggleAiTutor()" class="bg-gold text-navy font-black text-xs px-5 py-3 rounded-full flex items-center gap-2 shadow-[0_4px_25px_rgba(212,175,55,0.4)] hover:scale-105 active:scale-95 transition-all">
+            <span class="text-base animate-pulse">✨</span> Tutor IA Klinsmann
+        </button>
+        <!-- Panel del chat -->
+        <div id="ai-tutor-panel" class="hidden mt-3 w-80 sm:w-[420px] h-[520px] bg-navy border border-gold/30 rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-bottom-5 duration-300">
+            <!-- Header del Chat -->
+            <div class="bg-navy-dark p-4 border-b border-slate-800 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <span class="text-gold text-lg">✨</span>
+                    <div>
+                        <h4 class="text-xs font-black text-white uppercase tracking-wider">Ing. Yurgen AI</h4>
+                        <p class="text-[8px] text-slate-400 font-bold uppercase tracking-widest">Asesor de Normas y Código NEC</p>
+                    </div>
+                </div>
+                <!-- Controles de la ventana de chat -->
+                <div class="flex items-center gap-1.5">
+                    <button onclick="toggleAiTutor()" class="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-800 transition-all" title="Minimizar">
+                        <!-- Icono de Minimizar -->
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5" />
+                        </svg>
+                    </button>
+                    <button onclick="closeAiTutorComplete()" class="text-slate-400 hover:text-red-500 p-1 rounded hover:bg-slate-800 transition-all" title="Cerrar y Reiniciar">
+                        <!-- Icono de Cerrar (X) -->
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <!-- Cuerpo de mensajes -->
+            <div id="ai-chat-messages" class="flex-grow p-4 overflow-y-auto space-y-3 text-xs flex flex-col">
+                <div class="bg-navy-light/40 p-3 rounded-xl border border-slate-800 leading-relaxed text-slate-300 max-w-[85%] self-start">
+                    <span class="font-bold text-gold">Ing. Yurgen:</span> ¡Saludos, futuro Electricista Élite! Soy tu consultor de normas y seguridad. Pregúntame sobre el NEC, cálculos de circuitos o cualquier duda del programa.
+                </div>
+            </div>
+            <!-- Entrada de texto -->
+            <div class="p-3 border-t border-slate-800 bg-navy-dark/60 flex gap-2">
+                <input id="ai-chat-input" type="text" placeholder="Pregunta sobre el NEC o seguridad..." class="flex-grow bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs focus:border-gold outline-none text-white" onkeydown="if(event.key === 'Enter') sendAiMessage()">
+                <button onclick="sendAiMessage()" class="bg-gold text-navy font-black text-xs px-4 py-2 rounded-lg hover:bg-gold-light transition-all flex items-center justify-center">Enviar ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER PREMIUM -->
+    <footer class="border-t border-slate-800 bg-navy/95 text-slate-500 text-xs py-8 px-6 mt-12">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <span class="font-bold text-[#D4AF37] text-lg">K</span>
+                <div>
+                    <p class="font-black text-white text-xs uppercase tracking-wider">KLINSMANN ACADEMY</p>
+                    <p class="text-[9px]">© 2026. Todos los derechos reservados.</p>
+                </div>
+            </div>
+            <div class="flex gap-4 text-[9px] font-black uppercase tracking-widest text-slate-500">
+                <a href="#" class="hover:text-white transition-colors">Normativa de Seguridad</a>
+                <a href="#" class="hover:text-white transition-colors">Términos Legales</a>
+                <a href="#" class="hover:text-white transition-colors">Soporte LMS</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE CHECKOUT (PASARELA STRIPE SIMULADA) -->
+    <div id="checkout-modal" class="hidden fixed inset-0 bg-black/85 flex items-center justify-center p-4 z-50 backdrop-blur-sm">
+        <div class="bg-navy border border-slate-800 max-w-sm w-full rounded-2xl p-6 shadow-2xl relative space-y-4">
+            <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 text-slate-500 hover:text-white font-black text-sm">✕</button>
+
+            <div class="text-center space-y-2">
+                <div class="w-10 h-10 bg-gold/10 rounded-full flex items-center justify-center mx-auto border border-gold/20">
+                    <span class="text-gold font-black text-base">$</span>
+                </div>
+                <h3 class="text-base font-black text-white uppercase tracking-wider">Inscripción Oficial</h3>
+                <p class="text-[11px] text-slate-400 leading-relaxed">Libera de inmediato el acceso permanente a las 12 semanas del curso de Electricidad y obtén tu titulación.</p>
+            </div>
+
+            <!-- Ficha de Producto -->
+            <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-850 flex justify-between items-center text-xs">
+                <div>
+                    <p class="text-slate-300 font-bold">Membresía Completa</p>
+                    <p class="text-[9px] text-slate-500">Un único pago. Sin mensualidades.</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-lg font-black text-gold">$299 USD</p>
+                    <p class="text-[9px] text-green-500 font-bold uppercase">Valor Final</p>
+                </div>
+            </div>
+
+            <!-- Formulario de Checkout -->
+            <div class="space-y-3">
+                <div>
+                    <label class="text-[9px] font-bold text-slate-400 block mb-1 uppercase tracking-wider">Nombre Completo del Alumno</label>
+                    <input type="text" id="checkout-name" placeholder="Tu Nombre para la Licencia" class="w-full bg-slate-950 border border-slate-800 rounded px-3 py-2 text-xs focus:border-gold outline-none text-white">
+                </div>
+                <div>
+                    <label class="text-[9px] font-bold text-slate-400 block mb-1 uppercase tracking-wider">Correo Electrónico</label>
+                    <input type="email" id="checkout-email" placeholder="tu@correo.com" class="w-full bg-slate-950 border border-slate-800 rounded px-3 py-2 text-xs focus:border-gold outline-none text-white">
+                </div>
+
+                <button onclick="processSimulatedPayment()" class="w-full bg-gold hover:bg-gold-light text-black font-black text-xs py-2.5 rounded-lg uppercase tracking-wider transition-all mt-2 shadow-lg shadow-gold/10">
+                    Proceder a Inscripción Directa
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGICA TÉCNICA PRINCIPAL -->
+    <script>
+        // --- BASE DE DATOS TÉCNICA DETALLADA ---
+        const curriculum = [
+            {
+                month: 1,
+                title: "Mes 1: Electricidad, Seguridad & Outlets 120V",
+                weeks: [
+                    {
+                        id: 1,
+                        title: "Física Eléctrica y Circuitos",
+                        objective: "Estudiar la Ley de Ohm ($I = \\frac{V}{R}$), la Ley de Watt ($P = V \\cdot I$) y las dinámicas fundamentales de flujo de la corriente.",
+                        theory: `
+                            <div class="space-y-6">
+                                <!-- Subtema 1.1 -->
+                                <div class="bg-navy p-5 rounded-2xl border border-slate-800/80">
+                                    <h4 class="text-sm font-black text-gold uppercase tracking-wider mb-3 flex items-center gap-2">
+                                        <span class="w-2 h-2 bg-gold rounded-full"></span>
+                                        Subtema 1.1: El Átomo y la Naturaleza del Electrón (Física de la Materia)
+                                    </h4>
+                                    <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                                        Para comprender la electricidad residencial con propiedad de ingeniería, debemos descender al nivel cuántico y atómico. Toda la materia conocida en el universo físico está constituida por átomos. En el núcleo denso de cada átomo se localizan los <strong>protones</strong> (con carga eléctrica positiva) y los <strong>neutrones</strong> (eléctricamente neutros). Orbitando de forma elíptica a gran velocidad alrededor de este núcleo se hallan los <strong>electrones</strong> (con carga negativa), organizados en diferentes niveles o capas energéticas.
+                                    </p>
+                                    <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                                        Los electrones que ocupan la órbita más externa, denominada la <strong>capa de valencia</strong>, experimentan una fuerza de atracción muy débil hacia la carga positiva del núcleo. En materiales clasificados como conductores eléctricos (por ejemplo, el Cobre $Cu$, la Plata $Ag$, el Oro $Au$ o el Aluminio $Al$), esta debilidad de enlace permite que los electrones exteriores se desprendan fácilmente al aplicarles una fuerza electromotriz. A estas partículas elementales errantes se les define como <strong>electrones libres</strong>.
+                                    </p>
+                                    <p class="text-xs text-slate-300 leading-relaxed">
+                                        La corriente eléctrica es la transferencia o flujo masivo, ordenado y medible de estos electrones libres a través del material del conductor. Cuando la dirección de este movimiento es constante en un único sentido, se denomina <strong>Corriente Continua (CC o DC)</strong>. Por el contrario, cuando los electrones alternan su dirección cíclicamente a alta velocidad en un sentido y en otro, se define como <strong>Corriente Alterna (CA o AC)</strong>, la cual oscila comúnmente a $50\\text{ Hz}$ o $60\\text{ Hz}$ para la alimentación de las redes de energía en nuestras residencias.
+                                    </p>
+                                </div>
+
+                                <!-- Subtema 1.2 -->
+                                <div class="bg-navy p-5 rounded-2xl border border-slate-800/80">
+                                    <h4 class="text-sm font-black text-gold uppercase tracking-wider mb-3 flex items-center gap-2">
+                                        <span class="w-2 h-2 bg-gold rounded-full"></span>
+                                        Subtema 1.2: El Triángulo de Oro - Tensión (V), Corriente (I) y Resistencia (R)
+                                    </h4>
+                                    <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                                        El comportamiento elemental de todo circuito eléctrico activo está gobernado de forma inquebrantable por tres magnitudes físicas interconectadas. Para su asimilación didáctica, se emplea con frecuencia la analogía hidráulica (de tuberías de agua):
+                                    </p>
+                                    <ul class="list-disc pl-5 text-xs text-slate-300 space-y-3 mb-4">
+                                        <li>
+                                            <strong>Tensión o Voltaje ($V$), expresado en Voltios:</strong> Representa la fuerza motriz, potencial o de "presión" que empuja a los electrones. En la analogía del agua, equivale a la presión de una bomba hidráulica. El estándar residencial norteamericano nominal establece $120\\text{V}$ o $240\\text{V}$.
+                                        </li>
+                                        <li>
+                                            <strong>Intensidad o Corriente ($I$), expresada en Amperios:</strong> Es la magnitud del flujo; la cantidad de carga que atraviesa un tramo de cable en un segundo. Equivale al caudal de galones por minuto en la tubería. Esta es la magnitud causante del calentamiento físico y la letalidad de la descarga eléctrica.
+                                        </li>
+                                        <li>
+                                            <strong>Resistencia ($R$), expresada en Ohmios ($\\Omega$):</strong> Es la oposición natural al flujo libre de corriente. Equivale al estrechamiento o fricción en el interior de una tubería. Las bombillas, motores y calefactores actúan de forma directa como resistencias que restringen el flujo de corriente.
+                                        </li>
+                                    </ul>
+                                    <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                                        La ley matemática de unificación fundamental es la famosa <strong>Ley de Ohm</strong>, la cual postula que la corriente es proporcional al voltaje aplicado e inversamente proporcional al valor de resistencia de carga:
+                                        <span class="block text-center text-sm font-black text-gold my-2">$$I = \\frac{V}{R}$$</span>
+                                        De esta fórmula maestra derivamos dos ecuaciones analíticas auxiliares para la resolución de problemas técnicos en campo:
+                                        <span class="block text-center text-[11px] text-slate-400 my-1">Voltaje: $V = I \\cdot R \\quad | \\quad$ Resistencia: $R = \\frac{V}{I}$</span>
+                                    </p>
+                                </div>
+
+                                <!-- Subtema 1.3 -->
+                                <div class="bg-navy p-5 rounded-2xl border border-slate-800/80">
+                                    <h4 class="text-sm font-black text-gold uppercase tracking-wider mb-3 flex items-center gap-2">
+                                        <span class="w-2 h-2 bg-gold rounded-full"></span>
+                                        Subtema 1.3: Ley de Watt, Efecto Joule y Cálculo de Potencia (P)
+                                    </h4>
+                                    <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                                        El propósito final de la electricidad en una residencia es transformarse en trabajo mecánico, lumínico o térmico. La velocidad con la que se efectúa esta transformación de energía se define como <strong>Potencia Eléctrica ($P$)</strong> y se mide en Watts ($W$). El comportamiento está dictado por la <strong>Ley de Watt</strong>:
+                                        <span class="block text-center text-sm font-black text-gold my-2">$$P = V \\cdot I$$</span>
+                                    </p>
+                                    <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                                        Al interconectar algebraicamente la Ley de Ohm con la Ley de Watt, obtenemos dos expresiones que nos permiten calcular la potencia conociendo solo la resistencia de los componentes:
+                                        <span class="block text-center text-[11px] text-slate-400 my-1">$P = I^2 \\cdot R \\quad | \\quad P = \\frac{V^2}{R}$</span>
+                                    </p>
+                                    <p class="text-xs text-slate-300 leading-relaxed">
+                                        Este comportamiento describe físicamente el **Efecto Joule**: los electrones, en su recorrido libre, colisionan contra los átomos del material conductor, disipando calor. En las instalaciones residenciales, una cantidad exagerada de calor destruye los polímeros de aislamiento del cableado, causando peligros de arco o incendio. Es por esto que la norma del **NEC** restringe la ampacidad de cada calibre de conductor y exige protecciones con disyuntores de clasificación ajustada ($14\\text{ AWG}$ para $15\\text{A}$, $12\\text{ AWG}$ para $20\\text{A}$, $10\\text{ AWG}$ para $30\\text{A}$, etc.).
+                                    </p>
+                                </div>
+                            </div>
+                        `,
+                        quiz: {
+                            question: "Si conectas un calentador de agua con una resistencia interna de 12 Ohmios a una línea residencial de 120 Voltios, ¿cuál será la corriente y la potencia consumida por el aparato?",
+                            options: [
+                                "Corriente: 10 Amperios | Potencia: 1200 Watts",
+                                "Corriente: 12 Amperios | Potencia: 1440 Watts",
+                                "Corriente: 10 Amperios | Potencia: 1500 Watts",
+                                "Corriente: 8 Amperios | Potencia: 960 Watts"
+                            ],
+                            answer: 0,
+                            reason: "Según la Ley de Ohm, $I = \\frac{V}{R} = \\frac{120\\text{V}}{12\\ \\Omega} = 10\\text{A}$. Luego, aplicando la Ley de Watt, $P = V \\cdot I = 120\\text{V} \\cdot 10\\text{A} = 1200\\text{W}$."
+                        }
+                    },
+                    {
+                        id: 2,
+                        title: "Normas de Seguridad (LOTO / NFPA 70E)",
+                        objective: "Establecer la zona de trabajo segura aplicando el protocolo Lockout/Tagout y conociendo el EPP dieléctrico obligatorio.",
+                        theory: `
+                            <h4 class="text-sm font-black text-gold uppercase tracking-wider mb-2">Protocolos de Seguridad de Vida Humana</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                El paso de corriente a través del cuerpo humano puede producir fibrilación ventricular irreversible a partir de los $50\\text{ mA}$. Por ello, las directrices de OSHA y la norma NFPA 70E regulan estrictamente los límites de aproximación segura y los equipos de seguridad.
+                            </p>
+                            <h4 class="text-sm font-black text-gold uppercase tracking-wider mb-2">EPP Dieléctrico Obligatorio</h4>
+                            <ul class="list-disc pl-5 text-xs text-slate-300 space-y-2 mb-4">
+                                <li><strong>Guantes de Goma Aislante (Clase 00 o 0):</strong> Clasificados para soportar hasta 500V o 1000V de tensión de trabajo. Deben usarse siempre con protectores de cuero para evitar daños mecánicos.</li>
+                                <li><strong>Calzado Dieléctrico:</strong> Diseñado con suelas de polímeros que impiden el paso de corriente de retorno por tierra física.</li>
+                                <li><strong>Gafas de Protección contra Arco Eléctrico (Arc Flash):</strong> Protegen el globo ocular contra el calor extremo y las salpicaduras de metal fundido en caso de cortocircuito franco.</li>
+                            </ul>
+                            <div class="bg-slate-950 p-4 border border-slate-800 rounded-xl">
+                                <p class="text-xs text-slate-400 font-bold uppercase text-gold mb-1">Protocolo LOTO de 4 Pasos</p>
+                                <ol class="list-decimal pl-5 text-[11px] text-slate-300 space-y-1">
+                                    <li><strong>Notificación:</strong> Informar a todo el personal de la interrupción del servicio eléctrico.</li>
+                                    <li><strong>Desconexión Física:</strong> Desactivar el disyuntor o disyuntores correspondientes en el centro de carga.</li>
+                                    <li><strong>Bloqueo y Etiquetado:</strong> Instalar el candado de seguridad y tarjeta de advertencia en el breaker.</li>
+                                    <li><strong>Verificación de Voltaje Cero:</strong> Probar con multímetro o medidor capacitivo directo en la línea de trabajo.</li>
+                                </ol>
+                            </div>
+                        `,
+                        quiz: {
+                            question: "¿Cuál es el propósito indispensable de realizar el cuarto paso del protocolo LOTO (Verificación de voltaje cero)?",
+                            options: [
+                                "Evitar multas por parte de los inspectores de seguridad del estado.",
+                                "Asegurar que el disyuntor no se encuentre dañado mecánicamente o puenteado y que realmente no haya tensión remanente.",
+                                "Medir la calidad de la energía y el consumo remanente.",
+                                "Facilitar el orden de las herramientas en el panel de distribución."
+                            ],
+                            answer: 1,
+                            reason: "La desconexión mecánica del breaker no garantiza que el circuito esté libre de tensión debido a fallas mecánicas de los contactos internos, inducciones eléctricas, o retornos accidentales de fases vecinas. Probar es la única garantía de vida."
+                        }
+                    },
+                    {
+                        id: 3,
+                        title: "Instalación de Outlets 120V",
+                        objective: "Instalar tomacorrientes residenciales dúplex, con carga USB y universales aplicando las normas de polaridad del NEC.",
+                        theory: `
+                            <h4 class="text-sm font-black text-gold uppercase tracking-wider mb-2">Código de Colores Estándar del Conductor (NEC)</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                Para evitar confusiones letales en el mantenimiento, el NEC establece un patrón estricto de colores de aislamiento para baja tensión:
+                            </p>
+                            <ul class="list-disc pl-5 text-xs text-slate-300 space-y-1.5 mb-4">
+                                <li><strong>Fase / Línea Viva:</strong> Aislamiento de color Negro o Rojo. Lleva la corriente activa.</li>
+                                <li><strong>Neutro:</strong> Aislamiento de color Blanco o Gris claro. Proporciona el retorno de corriente.</li>
+                                <li><strong>Tierra Física:</strong> Conductor desnudo o con aislamiento Verde. Desvía corrientes de falla de carcasas metálicas.</li>
+                            </ul>
+                            <h4 class="text-sm font-black text-gold uppercase tracking-wider mb-2">Mecánica de Terminales y Polaridad</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                Un tomacorriente dúplex posee bornes específicos de tornillo con tratamiento galvánico para asegurar la conexión de polaridad. Los tornillos de color **Bronce** reciben la Fase (ranura corta del receptáculo). Los tornillos **Plateados** reciben el Neutro (ranura larga). El tornillo de color **Verde** recibe la Tierra Física (clavija redonda central).
+                            </p>
+                        `,
+                        quiz: {
+                            question: "Si conectas la Fase (cable negro) al tornillo plateado de un tomacorriente estándar, ¿qué condición peligrosa se genera?",
+                            options: [
+                                "Un cortocircuito franco inmediato al energizar la línea principal.",
+                                "Polaridad invertida, lo que deja las carcasas metálicas de ciertos aparatos bajo tensión viva, exponiendo a usuarios a descargas.",
+                                "Un aumento repentino del amperaje general de la vivienda.",
+                                "Falla por arco eléctrico en el disyuntor del panel de control."
+                            ],
+                            answer: 1,
+                            reason: "Invertir la polaridad provoca que el circuito de control de electrodomésticos sencillos (por ejemplo, el casquillo roscado de una lámpara de mesa) quede conectado a la línea viva en lugar del neutro, exponiendo al usuario al peligro de electrocución al cambiar un bombillo con el interruptor apagado."
+                        }
+                    },
+                    {
+                        id: 4,
+                        title: "Protección AFCI / GFCI",
+                        objective: "Cablear dispositivos de protección de vida humana GFCI y protección contra cortocircuito por arco AFCI bajo el código NEC.",
+                        theory: `
+                            <h4 class="text-sm font-black text-gold uppercase tracking-wider mb-2">Protección GFCI (Ground Fault Circuit Interrupter)</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                Un GFCI es un disyuntor de alta velocidad que compara de forma continua el flujo de corriente entre la línea Fase y el Neutro. Si detecta una diferencia superior a $5\\text{ mA}$, asume una derivación (fuga a tierra a través de una persona) y corta la energía en un tiempo menor a 25 milisegundos. Es obligatorio según el artículo 210.8 del NEC en áreas húmedas (cocinas, baños, exteriores, garajes).
+                            </p>
+                            <h4 class="text-sm font-black text-gold uppercase tracking-wider mb-2">Protección AFCI (Arc Fault Circuit Interrupter)</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                El disyuntor AFCI utiliza un microprocesador que analiza la onda senoidal para detectar distorsiones térmicas y electromagnéticas características de un arco eléctrico, provocado por conductores dañados o empalmes deficientes detrás de las paredes. Previene incendios estructurales.
+                            </p>
+                        `,
+                        quiz: {
+                            question: "@A partir de qué nivel de desbalance de corriente de fuga y en qué tiempo aproximado debe dispararse un tomacorriente GFCI Clase A certificado para proteger la vida humana?",
+                            options: [
+                                "Desbalance de 10 mA a 30 mA | Tiempo menor a 1 segundo",
+                                "Desbalance de 4 mA a 6 mA | Tiempo menor a 25 milisegundos",
+                                "Desbalance de 1 Amperio | Tiempo inmediato de 5 milisegundos",
+                                "Desbalance de 15 mA | Tiempo menor a 100 milisegundos"
+                            ],
+                            answer: 1,
+                            reason: "La norma UL 943 para GFCI Clase A exige la interrupción del circuito cuando la corriente de fuga a tierra se encuentra en el rango seguro de 4 a 6 mA en un tiempo extremadamente rápido de aproximadamente 25ms para evitar daños severos al cuerpo humano."
+                        }
+                    }
+                ]
+            },
+            {
+                month: 2,
+                title: "Mes 2: Iluminación, Switches & Cargas 240V",
+                weeks: [
+                    {
+                        id: 5,
+                        title: "Iluminación y Dimmers",
+                        objective: "Instalar interruptores de control sencillo, luces exteriores selladas e interruptores de atenuación.",
+                        theory: `
+                            <h4 class="text-sm font-black text-gold uppercase tracking-wider mb-2">Control de Carga en Circuitos de Alumbrado</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                Un switch de pared es un elemento mecánico de interrupción de línea que debe colocarse siempre en el conductor de Fase. Cortar el Neutro es una práctica antirreglamentaria y peligrosa, ya que deja el plafón y los conductores del portalámparas energizados a 120V de forma permanente.
+                            </p>
+                        `,
+                        quiz: {
+                            question: "¿Por qué el NEC prohíbe de forma explícita el corte del conductor Neutro a través del interruptor de iluminación?",
+                            options: [
+                                "Porque los interruptores atenuadores dimmers se quemarían de inmediato por sobrecarga.",
+                                "Porque al apagar la luz el plafón de la luminaria continuaría energizado a 120V con respecto a tierra física, provocando descargas accidentales.",
+                                "Porque la corriente se desvía a la canalización metálica provocando ruidos audibles.",
+                                "Porque se anula la protección electromagnética del disyuntor en el tablero."
+                            ],
+                            answer: 1,
+                            reason: "Si se corta el Neutro, la Fase llega directa a la bombilla de forma constante. Aunque la bombilla no encienda porque el circuito está abierto en el switch, cualquier técnico que toque los componentes internos de la luminaria recibirá una descarga directa de 120V si tiene contacto con tierra física."
+                        }
+                    },
+                    {
+                        id: 6,
+                        title: "Conmutación 3-Way",
+                        objective: "Diseñar e instalar circuitos de conmutación múltiple utilizando switches de 3 y 4 vías para pasillos y escaleras.",
+                        theory: `
+                            <h4 class="text-sm font-black text-gold uppercase tracking-wider mb-2">Teoría de Switches de 3-Vías (Conmutadores)</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                Un switch de 3 vías posee tres terminales de conexión: un terminal común (generalmente cobrizo o negro) y dos terminales de viajeros (travelers, cobrizos o plateados). La Fase de alimentación ingresa al común del primer switch, los viajeros conectan ambos dispositivos en paralelo, y el común del segundo switch se conecta de forma directa al retorno de la luminaria.
+                            </p>
+                        `,
+                        quiz: {
+                            question: "En un circuito conmutado de escaleras controlado desde tres puntos de accionamiento diferentes, ¿qué tipo de interruptores se deben usar?",
+                            options: [
+                                "Tres interruptores de 3 vías conectados en serie.",
+                                "Dos interruptores de 3 vías en los extremos y un interruptor de 4 vías en la parte central.",
+                                "Tres interruptores estándar sencillos con relés electrónicos de pulso.",
+                                "Dos interruptores sencillos de un polo y un interruptor térmico bipolar."
+                            ],
+                            answer: 1,
+                            reason: "Para conmutar desde 3 puntos, se necesitan dos switches de 3 vías para iniciar y terminar el tendido de los cables viajeros, cruzándolos por un interruptor de 4 vías que redirige mecánicamente los puentes en el centro."
+                        }
+                    },
+                    {
+                        id: 8,
+                        title: "Cargas de 240V",
+                        objective: "Instalar acometidas eléctricas monofásicas bifilares de 240V para equipos pesados de acondicionamiento de aire y electrodomésticos.",
+                        theory: `
+                            <h4 class="text-sm font-black text-gold uppercase tracking-wider mb-2">Instalaciones de Carga Bifásica Residencial</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                Las cargas pesadas (secadoras, cocinas de inducción, aires acondicionados centrales) demandan mayor potencia. Para no saturar la ampacidad de conductores estándar, el NEC utiliza circuitos de 240V derivados de dos fases activas de $120\\text{V}$ en oposición de fase de un transformador monofásico de toma central. Se requiere de un breaker bipolar que ocupe dos espacios en el centro de distribución para interrumpir simultáneamente ambas líneas activas en caso de falla de sobrecorriente.
+                            </p>
+                        `,
+                        quiz: {
+                            question: "¿Cuál es el beneficio de balancear adecuadamente las cargas de fase L1 y L2 en un panel de distribución residencial?",
+                            options: [
+                                "Reducir la caída de tensión en el transformador principal y minimizar la corriente de retorno no balanceada a través del conductor Neutro común.",
+                                "Duplicar el voltaje de entrada de todos los tomacorrientes estándar.",
+                                "Anular por completo el uso de disyuntores de protección magnética.",
+                                "Reducir el calibre requerido para los conductores de tierra física de la instalación."
+                            ],
+                            answer: 0,
+                            reason: "Un balance óptimo minimiza la corriente circulante por el neutro (ya que las corrientes opuestas se cancelan vectorialmente), reduce las pérdidas térmicas y optimiza el rendimiento del transformador de suministro de la constructora."
+                        }
+                    }
+                ]
+            },
+            {
+                month: 3,
+                title: "Mes 3: Diagnóstico, Domótica, NEC & Presupuestos",
+                weeks: [
+                    {
+                        id: 9,
+                        title: "Diagnóstico de Fallas",
+                        objective: "Implementar metodologías de diagnóstico técnico para la resolución de cortocircuitos, fallas a tierra o pérdidas de neutro.",
+                        theory: `
+                            <h4 class="text-sm font-black text-gold uppercase tracking-wider mb-2">Metodología de Troubleshooting Profesional</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                El diagnóstico de fallas eléctricas residenciales exige un proceso sistemático de descarte. La pérdida del conductor neutro en un sistema multifásico balanceado es una de las anomalías más peligrosas, ya que las cargas quedan expuestas a un circuito en serie desbalanceado que puede elevar la tensión residencial de 120V a niveles peligrosos de hasta 240V, dañando equipos electrónicos críticos de forma inmediata.
+                            </p>
+                        `,
+                        quiz: {
+                            question: "Al realizar diagnóstico de tensión con el voltímetro digital en un receptáculo que no energiza una carga y medir 120V entre Fase y Tierra, pero 0V entre Fase y Neutro, ¿cuál es el diagnóstico correcto?",
+                            options: [
+                                "Falla física de sobrecarga o cortocircuito franco en la línea.",
+                                "Conductor de Neutro abierto o interrumpido en algún tramo del circuito de retorno.",
+                                "Inversión de polaridad entre la Fase y la Tierra física del circuito.",
+                                "Cortocircuito interno en el devanado primario del breaker de protección."
+                            ],
+                            answer: 1,
+                            reason: "Si mides 120V a tierra, la fase está presente. Si obtienes 0V al neutro, significa que el camino de retorno del neutro está abierto o flotante, impidiendo que la corriente circule por la carga."
+                        }
+                    },
+                    {
+                        id: 10,
+                        title: "Domótica y Seguridad",
+                        objective: "Instalar termostatos modernos de bajo voltaje, integrar sensores y alarmas de humo autónomas e interconectadas.",
+                        theory: `
+                            <h4 class="text-sm font-black text-gold uppercase tracking-wider mb-2">Instalación de Termostatos Inteligentes de Control</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                Los sistemas de calefacción, ventilación y aire acondicionado (HVAC) emplean circuitos de control de bajo voltaje a $24\\text{V CA}$ alimentados por transformador. Los termostatos modernos inteligentes requieren de alimentación continua para su procesador de comunicación Wi-Fi. Esta alimentación requiere obligatoriamente del cable común 'C' (Neutro de retorno del circuito de control de bajo voltaje) en paralelo a las líneas de control tradicionales de calentador o compresor.
+                            </p>
+                        `,
+                        quiz: {
+                            question: "Qué función cumple el cable C (Common Wire) en la instalación de un termostato doméstico inteligente?",
+                            options: [
+                                "Enviar la señal analógica de activación del compresor de enfriamiento.",
+                                "Suministrar el retorno de corriente de 24V CA para mantener el termostato energizado de forma ininterrumpida.",
+                                "Servir de blindaje electromagnético contra interferencias de radiofrecuencias.",
+                                "Desviar corrientes de arco a la masa estructural de la manejadora."
+                            ],
+                            answer: 1,
+                            reason: "Los termostatos mecánicos antiguos solo cerraban un contacto seco. Los inteligentes consumen energía constante y necesitan que la Fase R de 24V y el Neutro común C estén conectados directamente al procesador interno del dispositivo."
+                        }
+                    },
+                    {
+                        id: 11,
+                        title: "Cálculos y Código NEC",
+                        objective: "Calcular la ampacidad total de circuitos ramales residenciales basándose en los metros cuadrados de la vivienda y tablas del artículo 220.",
+                        theory: `
+                            <h4 class="text-sm font-black text-gold uppercase tracking-wider mb-2">Cálculo de Carga General de Alumbrado y Fuerza</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                El artículo 220 del NEC establece la metodología obligatoria de cálculo de cargas de una instalación residencial para determinar el calibre de la acometida y los disyuntores de entrada. Para alumbrado general, se calcula una demanda de potencia mínima de $33\\text{ VA}$ por metro cuadrado de área residencial utilizable.
+                            </p>
+                        `,
+                        quiz: {
+                            question: "Según el NEC, ¿cuál es el cálculo de carga mínimo requerido para circuitos ramales específicos de lavandería e instalaciones de cocina para electrodomésticos pequeños?",
+                            options: [
+                                "Cocina: 1500 VA por circuito (mínimo 2 circuitos) | Lavandería: 1500 VA (mínimo 1 circuito)",
+                                "Cocina: 1000 VA por circuito | Lavandería: 1000 VA por circuito",
+                                "Cocina: 3000 VA por circuito | Lavandería: No requiere circuito independiente",
+                                "Cocina: 2000 VA total | Lavandería: 2000 VA total"
+                            ],
+                            answer: 0,
+                            reason: "El NEC exige un mínimo de dos circuitos de 20A ($1500\\text{ VA}$ c/u) para tomas de cocina destinados a electrodomésticos portátiles, y un circuito independiente de 20A ($1500\\text{ VA}$) para lavandería, con el fin de evitar sobrecargas frecuentes."
+                        }
+                    },
+                    {
+                        id: 12,
+                        title: "Lectura de Planos",
+                        objective: "Interpretar planos arquitectónicos residenciales completos de tendido de tuberías y armar el presupuesto formal de obra.",
+                        theory: `
+                            <h4 class="text-sm font-black text-gold uppercase tracking-wider mb-2">Interpretación de Simbología ANSI / NEMA</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                Un plano eléctrico residencial es un lenguaje técnico estandarizado que representa de forma esquemática la ubicación espacial de interruptores, tomacorrientes y rutas de canalizaciones. Un círculo con dos líneas paralelas transversales representa un tomacorriente dúplex empotrado a pared de altura estándar ($30\\text{ cm}$). Un círculo con dos líneas cruzadas y una 'G' indica protección GFCI obligatoria.
+                            </p>
+                        `,
+                        quiz: {
+                            question: "Al realizar el análisis de un plano eléctrico, ¿qué representa una línea punteada curva que une un interruptor de un polo con un símbolo de plafón LED?",
+                            options: [
+                                "La instalación de una tubería conduit empotrada por losa de piso.",
+                                "La conexión o dependencia de control del interruptor hacia esa luminaria en particular, no la ruta física de la tubería rígida.",
+                                "La instalación de una línea de cable de puesta a tierra física auxiliar a la intemperie.",
+                                "El desvío automático de sobrecorriente por fusible térmico de corte."
+                            ],
+                            answer: 1,
+                            reason: "Las líneas curvas punteadas de control asocian lógicamente qué luminaria u objeto eléctrico está bajo el control físico del interruptor dibujado, otorgando claridad funcional al plano residencial."
+                        }
+                    }
+                ]
+            }
+        ];
+
+        // --- CONFIGURACIÓN DE LA API DE GEMINI ---
+        const apiKey = ""; // Configurado en tiempo de ejecución por la plataforma
+
+        async function callGemini(userQuery, systemPrompt) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            let delay = 1000;
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (response.ok) {
+                        const data = await response.json();
+                        return data.candidates?.[0]?.content?.parts?.[0]?.text || "No se pudo obtener una respuesta estructurada.";
+                    }
+                } catch (e) {
+                    // Intento fallido, se escala el backoff exponencial
+                }
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2;
+            }
+            throw new Error("No fue posible establecer conexión con el Tutor de IA. Por favor, revisa tu conexión a internet e inténtalo más tarde.");
+        }
+
+        // --- ESTADO INICIAL ---
+        const state = {
+            currentMonth: 1,
+            currentWeek: 1,
+            unlocked: [1],
+            activeTab: 'theory',
+            epp: { g: false, b: false, l: false },
+            wire: { f: false, n: false, t: false },
+            selectedQuizOption: null
+        };
+
+        // --- NAVEGACIÓN ---
+        function switchMonth(m) {
+            state.currentMonth = m;
+            for (let i = 1; i <= 3; i++) {
+                const btn = document.getElementById(`btn-m${i}`);
+                if (i === m) {
+                    btn.className = "py-2 px-1 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all border border-gold bg-gold text-navy shadow-md";
+                } else {
+                    btn.className = "py-2 px-1 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all border border-transparent bg-slate-900 text-slate-400 hover:text-white";
+                }
+            }
+            renderWeeksSidebar();
+            // Cargar por defecto la primera semana del mes
+            const firstWeekId = (m - 1) * 4 + 1;
+            if (state.unlocked.includes(firstWeekId)) {
+                selectWeek(firstWeekId);
+            }
+        }
+
+        function renderWeeksSidebar() {
+            const list = document.getElementById('weeks-list');
+            list.innerHTML = '';
+
+            const activeMonthData = curriculum.find(m => m.month === state.currentMonth);
+            if (!activeMonthData) return;
+
+            activeMonthData.weeks.forEach(w => {
+                const isUnlocked = state.unlocked.includes(w.id);
+                const isActive = state.currentWeek === w.id;
+
+                const btn = document.createElement('button');
+                btn.disabled = !isUnlocked;
+                btn.className = `w-full text-left p-3 rounded-xl border transition-all flex items-center justify-between ${
+                    isActive
+                        ? 'bg-navy border-gold text-white shadow-lg'
+                        : isUnlocked
+                        ? 'bg-slate-900 border-slate-800 text-slate-200 hover:border-slate-700'
+                        : 'bg-slate-950/60 border-transparent text-slate-600 cursor-not-allowed opacity-40'
+                }`;
+
+                btn.onclick = () => selectWeek(w.id);
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-black ${isActive ? 'bg-gold text-navy' : 'bg-slate-800 text-slate-400'}">${w.id}</span>
+                        <div class="truncate">
+                            <p class="text-[8px] text-slate-400 font-bold uppercase leading-none mb-1">Semana ${w.id}</p>
+                            <p class="text-xs font-black truncate">${w.title}</p>
+                        </div>
+                    </div>
+                    <span>${isUnlocked ? '✓' : '🔒'}</span>
+                `;
+                list.appendChild(btn);
+            });
+        }
+
+        function selectWeek(id) {
+            state.currentWeek = id;
+            state.selectedQuizOption = null;
+
+            // Encontrar datos
+            const allWeeks = curriculum.flatMap(m => m.weeks);
+            const weekData = allWeeks.find(w => w.id === id);
+
+            document.getElementById('active-week-label').innerText = `Semana ${weekData.id}`;
+            document.getElementById('active-week-title').innerText = weekData.title;
+            document.getElementById('active-week-objective').innerHTML = weekData.objective;
+            document.getElementById('tab-theory').innerHTML = weekData.theory;
+
+            // Resetear sims y lab de IA
+            resetLotoSim();
+            resetWiringSim();
+            resetSim4();
+            clearAiChallenge();
+
+            renderWeeksSidebar();
+            setupQuiz(weekData.quiz);
+            setTab('theory');
+        }
+
+        function setTab(tabName) {
+            state.activeTab = tabName;
+            const tabs = ['theory', 'practice', 'exam'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-btn-${t}`);
+                const panel = document.getElementById(`tab-${t}`);
+                if (t === tabName) {
+                    btn.className = "flex-1 py-3 text-center rounded-lg text-xs font-bold tracking-wider uppercase transition-all flex items-center justify-center gap-2 active-tab";
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.className = "flex-1 py-3 text-center rounded-lg text-xs font-bold tracking-wider uppercase transition-all flex items-center justify-center gap-2 text-slate-400 hover:text-white";
+                    panel.classList.add('hidden');
+                }
+            });
+
+            // Lógica para activar simuladores específicos en la pestaña práctica
+            if (tabName === 'practice') {
+                const sim1 = document.getElementById('sim-container-1');
+                const sim2 = document.getElementById('sim-container-2');
+                const sim3 = document.getElementById('sim-container-3');
+                const sim4 = document.getElementById('sim-container-4');
+                const simAdv = document.getElementById('sim-container-advanced');
+
+                sim1.classList.add('hidden');
+                sim2.classList.add('hidden');
+                sim3.classList.add('hidden');
+                sim4.classList.add('hidden');
+                simAdv.classList.add('hidden');
+
+                if (state.currentWeek === 1) {
+                    sim1.classList.remove('hidden');
+                    runSim1();
+                } else if (state.currentWeek === 2) {
+                    sim2.classList.remove('hidden');
+                    updateLotoStepsPanel();
+                } else if (state.currentWeek === 3) {
+                    sim3.classList.remove('hidden');
+                } else if (state.currentWeek === 4) {
+                    sim4.classList.remove('hidden');
+                    runSim4();
+                } else {
+                    simAdv.classList.remove('hidden');
+                }
+            }
+        }
+
+        // ==================== SIMULADOR 1: LEY DE OHM ====================
+        function runSim1() {
+            const v = parseFloat(document.getElementById('slider-sim1-v').value);
+            const r = parseFloat(document.getElementById('slider-sim1-r').value);
+
+            document.getElementById('lbl-sim1-v').innerText = `${v} V`;
+            document.getElementById('lbl-sim1-r').innerText = `${r} Ω`;
+
+            const i = v / r;
+            const p = v * i;
+
+            document.getElementById('val-sim1-i').innerText = `${i.toFixed(2)} Amperios`;
+            document.getElementById('val-sim1-p').innerText = `${p.toFixed(0)} Watts`;
+
+            // Calcular calibre de cable sugerido
+            let wire = '14 AWG (15A Max)';
+            let wireColor = 'text-green-400';
+            if (i > 15 && i <= 20) {
+                wire = '12 AWG (20A Max)';
+                wireColor = 'text-yellow-400';
+            } else if (i > 20 && i <= 30) {
+                wire = '10 AWG (30A Max)';
+                wireColor = 'text-orange-400';
+            } else if (i > 30) {
+                wire = '8 AWG o superior (Peligro: Alta corriente!)';
+                wireColor = 'text-red-500';
+            }
+
+            const elWire = document.getElementById('val-sim1-wire');
+            elWire.className = `${wireColor} font-bold`;
+            elWire.innerText = wire;
+
+            // Velocidad de electrones
+            const speed = Math.max(0.1, (2.5 / i)).toFixed(2);
+            document.getElementById('electron-line').style.setProperty('--flow-speed', `${speed}s`);
+        }
+
+        // ==================== SIMULADOR 2: SEGURIDAD LOTO ====================
+        function toggleEpp(item) {
+            state.epp[item] = !state.epp[item];
+            const btn = document.getElementById(`btn-epp-${item}`);
+            const lbl = document.getElementById(`lbl-epp-${item}`);
+
+            if (state.epp[item]) {
+                btn.className = "w-full text-left py-2.5 px-3 rounded bg-green-600 text-xs border border-green-500 text-white flex justify-between items-center transition-all shadow-md";
+                lbl.innerText = "EQUIPADO ✓";
+            } else {
+                btn.className = "w-full text-left py-2.5 px-3 rounded bg-slate-800 text-xs border border-slate-700 text-slate-300 flex justify-between items-center transition-all";
+                lbl.innerText = "NO COLOCADO";
+            }
+            updateLotoStepsPanel();
+        }
+
+        function updateLotoStepsPanel() {
+            const panel = document.getElementById('loto-flow-container');
+            const allEquipped = state.epp.g && state.epp.b && state.epp.l;
+
+            if (allEquipped) {
+                document.getElementById('loto-steps-panel').innerHTML = `
+                    <div class="space-y-3">
+                        <p class="text-green-400 font-bold flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 bg-green-500 rounded-full inline-block animate-ping"></span>
+                            ✓ EPP verificado. Procede al bloqueo físico:
+                        </p>
+                        <div class="p-3 bg-navy rounded-xl border border-slate-800 space-y-2 text-[11px]">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" id="l1" class="accent-gold w-4 h-4" onclick="evalLotoCheckboxes()">
+                                <span>1. Notificar a los operarios en planta sobre la interrupción.</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" id="l2" class="accent-gold w-4 h-4" onclick="evalLotoCheckboxes()">
+                                <span>2. Desactivar el disyuntor principal (Breaker).</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" id="l3" class="accent-gold w-4 h-4" onclick="evalLotoCheckboxes()">
+                                <span>3. Colocar el candado físico y la tarjeta de bloqueo.</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" id="l4" class="accent-gold w-4 h-4" onclick="evalLotoCheckboxes()">
+                                <span>4. Medir tensión con el multímetro para certificar 0V reales.</span>
+                            </label>
+                        </div>
+                        <div id="loto-safe-badge" class="hidden p-2.5 bg-green-950/40 border border-green-800 text-green-300 rounded text-center font-bold">
+                            ¡SISTEMA DESENERGIZADO DE FORMA SEGURA!
+                        </div>
+                    </div>
+                `;
+            } else {
+                document.getElementById('loto-steps-panel').innerHTML = `
+                    <p class="italic text-center py-4 text-xs">Colócate todo tu Equipo de Protección Personal (EPP) para activar la secuencia de bloqueo.</p>
+                `;
+            }
+        }
+
+        function evalLotoCheckboxes() {
+            const l1 = document.getElementById('l1').checked;
+            const l2 = document.getElementById('l2').checked;
+            const l3 = document.getElementById('l3').checked;
+            const l4 = document.getElementById('l4').checked;
+
+            const badge = document.getElementById('loto-safe-badge');
+            if (l1 && l2 && l3 && l4) {
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function resetLotoSim() {
+            state.epp = { g: false, b: false, l: false };
+            ['g', 'b', 'l'].forEach(key => {
+                const btn = document.getElementById(`btn-epp-${key}`);
+                const lbl = document.getElementById(`lbl-epp-${key}`);
+                if (btn) {
+                    btn.className = "w-full text-left py-2.5 px-3 rounded bg-slate-800 text-xs border border-slate-700 text-slate-300 flex justify-between items-center transition-all";
+                    lbl.innerText = "NO COLOCADO";
+                }
+            });
+            updateLotoStepsPanel();
+        }
+
+        // ==================== SIMULADOR 3: CABLEADO DE RECEPTÁCULOS ====================
+        function toggleWire(type) {
+            state.wire[type] = !state.wire[type];
+            const btn = document.getElementById(`btn-wire-${type}`);
+            const lbl = document.getElementById(`lbl-wire-${type}`);
+
+            const config = {
+                f: { activeClass: 'bg-red-950 border-red-700 text-white', defaultLabel: 'Conectar Cable Negro (Fase)', activeLabel: 'Cable de Fase Conectado (Fase)', targetEl: ['outlet-f-sup', 'outlet-f-inf'], activeColor: 'bg-red-600' },
+                n: { activeClass: 'bg-slate-300 border-slate-100 text-black', defaultLabel: 'Conectar Cable Blanco (Neutro)', activeLabel: 'Cable de Neutro Conectado (Neutro)', targetEl: ['outlet-n-sup', 'outlet-n-inf'], activeColor: 'bg-slate-200' },
+                t: { activeClass: 'bg-green-950 border-green-700 text-white', defaultLabel: 'Conectar Cable Verde (Tierra)', activeLabel: 'Cable de Tierra Conectado (Tierra)', targetEl: ['outlet-t'], activeColor: 'bg-green-600' }
+            };
+
+            const item = config[type];
+
+            if (state.wire[type]) {
+                btn.className = `w-full text-left py-2 px-3 rounded text-xs font-bold transition-all border flex justify-between items-center ${item.activeClass}`;
+                lbl.innerText = "CONECTADO ✓";
+
+                // Pintar borne físico
+                item.targetEl.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.className = `w-2.5 h-6 rounded border border-transparent transition-colors ${item.activeColor}`;
+                });
+            } else {
+                btn.className = "w-full text-left py-2 px-3 rounded bg-slate-800 text-xs border border-slate-700 text-slate-300 flex justify-between items-center transition-all";
+                lbl.innerText = "DESCONECTADO";
+
+                // Quitar pintura de borne
+                item.targetEl.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.className = "w-2.5 h-6 bg-black border border-slate-700 rounded transition-colors";
+                });
+            }
+        }
+
+        function checkWiring() {
+            const f = document.getElementById('sim3-feedback');
+            f.classList.remove('hidden');
+
+            if (state.wire.f && state.wire.n && state.wire.t) {
+                f.className = "p-2 rounded text-[10px] text-center font-bold border bg-green-950/40 border-green-800 text-green-300";
+                f.innerText = "✓ ¡ÉXITO! Conexiones conformes a la norma del NEC. Polaridad correcta y retorno seguro.";
+            } else {
+                f.className = "p-2 rounded text-[10px] text-center font-bold border bg-red-950/40 border-red-800 text-red-300";
+                f.innerText = "⚠️ ERROR: Faltan conexiones fundamentales. Recuerda energizar la Fase, cerrar el Neutro y conectar el chasis de protección a Tierra.";
+            }
+        }
+
+        function resetWiringSim() {
+            state.wire = { f: false, n: false, t: false };
+            ['f', 'n', 't'].forEach(key => {
+                const btn = document.getElementById(`btn-wire-${key}`);
+                const lbl = document.getElementById(`lbl-wire-${key}`);
+                if (btn) {
+                    btn.className = "w-full text-left py-2 px-3 rounded bg-slate-800 text-xs border border-slate-700 text-slate-300 flex justify-between items-center transition-all";
+                    lbl.innerText = "DESCONECTADO";
+                }
+            });
+
+            const elements = ['outlet-f-sup', 'outlet-f-inf', 'outlet-n-sup', 'outlet-n-inf', 'outlet-t'];
+            elements.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.className = "w-2.5 h-6 bg-black border border-slate-700 rounded transition-colors";
+            });
+
+            document.getElementById('sim3-feedback').classList.add('hidden');
+        }
+
+        // ==================== SIMULADOR 4: GFCI DISPARO ====================
+        function runSim4() {
+            const val = parseInt(document.getElementById('slider-sim4').value);
+            document.getElementById('lbl-sim4-mA').innerText = `${val} mA`;
+
+            const status = document.getElementById('val-sim4-status');
+            const coil = document.getElementById('val-sim4-coil');
+            const time = document.getElementById('val-sim4-time');
+            const box = document.getElementById('sim4-status-box');
+
+            if (val >= 5) {
+                // Rango de disparo GFCI Clase A
+                status.className = "text-red-400 font-bold uppercase";
+                status.innerText = "DISPARADO (PROTECCIÓN)";
+                coil.className = "text-red-400 font-bold uppercase";
+                coil.innerText = "ACTIVO (CORTADO)";
+                time.innerText = "22 milisegundos";
+
+                box.className = "p-3 bg-red-950/40 border border-red-800 text-red-300 rounded text-center text-[10px] font-bold mt-3 animate-pulse";
+                box.innerText = "🚨 GFCI ACTIVO: Corriente de fuga crítica detectada a tierra. Solenoide activado para protección de vida.";
+            } else {
+                status.className = "text-green-400 font-bold uppercase";
+                status.innerText = "Energizado (Normal)";
+                coil.className = "text-slate-500 font-bold uppercase";
+                coil.innerText = "Inactivo";
+                time.innerText = "N/A";
+
+                box.className = "p-3 bg-green-950/40 border border-green-800 text-green-300 rounded text-center text-[10px] font-bold mt-3";
+                box.innerText = "✓ No se registran fallas de desbalance de corriente.";
+            }
+        }
+
+        function resetSim4() {
+            const slider = document.getElementById('slider-sim4');
+            if (slider) {
+                slider.value = 0;
+                runSim4();
+            }
+        }
+
+        // ==================== CHAT DEL TUTOR IA FLOTANTE ====================
+        function toggleAiTutor() {
+            const panel = document.getElementById('ai-tutor-panel');
+            const floatingBtn = document.getElementById('ai-tutor-floating-btn');
+            
+            panel.classList.toggle('hidden');
+            floatingBtn.classList.toggle('hidden');
+        }
+
+        function closeAiTutorComplete() {
+            // Cierra el chat y reinicia la conversación original para mantener limpia la memoria
+            const panel = document.getElementById('ai-tutor-panel');
+            const floatingBtn = document.getElementById('ai-tutor-floating-btn');
+            
+            panel.classList.add('hidden');
+            floatingBtn.classList.remove('hidden');
+            
+            // Reestablecer burbujas de bienvenida
+            const messagesContainer = document.getElementById('ai-chat-messages');
+            messagesContainer.innerHTML = `
+                <div class="bg-navy-light/40 p-3 rounded-xl border border-slate-800 leading-relaxed text-slate-300 max-w-[85%] self-start">
+                    <span class="font-bold text-gold">Ing. Yurgen:</span> ¡Saludos, futuro Electricista Élite! Soy tu consultor de normas y seguridad. Pregúntame sobre el NEC, cálculos de circuitos o cualquier duda del programa.
+                </div>
+            `;
+        }
+
+        async function sendAiMessage() {
+            const input = document.getElementById('ai-chat-input');
+            const query = input.value.trim();
+            if (!query) return;
+
+            // Renderizar mensaje de usuario
+            appendChatMessage("Estudiante", query, "self-end bg-gold/10 text-white border border-gold/20");
+            input.value = "";
+
+            // Renderizar burbuja de "pensando"
+            const loadingId = appendChatMessage("Ing. Yurgen", "Analizando el Código NEC y normas de seguridad... ✨", "self-start bg-navy-light/40 text-slate-400 border border-slate-800/80 animate-pulse");
+
+            try {
+                const systemPrompt = "Eres el Ingeniero Yurgen, Asesor Técnico Principal de Klinsmann Academy. Tu misión es instruir y guiar a los alumnos en el campo de la electricidad residencial bajo los estándares más estrictos del National Electrical Code (NEC) y las normas de seguridad OSHA/NFPA 70E. Siempre responde en un tono profesional, riguroso, asertivo y alentador. Usa terminología de ingeniería clara y fundamenta tus respuestas en los artículos correspondientes del NEC. Mantén tus explicaciones al grano pero ricas en contenido real.";
+                const response = await callGemini(query, systemPrompt);
+                
+                // Remover burbuja de carga y renderizar respuesta real
+                removeChatMessage(loadingId);
+                appendChatMessage("Ing. Yurgen", response, "self-start bg-navy-light/60 text-slate-200 border border-slate-800");
+            } catch (error) {
+                removeChatMessage(loadingId);
+                appendChatMessage("Sistema", error.message, "self-start bg-red-950/40 text-red-300 border border-red-800/50");
+            }
+        }
+
+        function appendChatMessage(sender, text, classes) {
+            const container = document.getElementById('ai-chat-messages');
+            const msgId = "msg-" + Date.now() + Math.random().toString(36).substr(2, 4);
+
+            const msgDiv = document.createElement('div');
+            msgDiv.id = msgId;
+            msgDiv.className = `p-3 rounded-xl max-w-[85%] leading-relaxed space-y-1 ${classes}`;
+            msgDiv.innerHTML = `
+                <span class="font-bold block ${sender === 'Estudiante' ? 'text-gold' : 'text-slate-400'}">${sender}:</span>
+                <p class="whitespace-pre-line">${text}</p>
+            `;
+            container.appendChild(msgDiv);
+            container.scrollTop = container.scrollHeight;
+            return msgId;
+        }
+
+        function removeChatMessage(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        // --- EXPLICADOR DE EXÁMENES CON IA (EXCLUSIVO DE KLINSMANN ACADEMY) ---
+        async function explainExamWithAi() {
+            const allWeeks = curriculum.flatMap(m => m.weeks);
+            const currentWeekData = allWeeks.find(w => w.id === state.currentWeek);
+            const quiz = currentWeekData.quiz;
+
+            const wrongAnswer = quiz.options[state.selectedQuizOption];
+            const rightAnswer = quiz.options[quiz.answer];
+
+            // Abrir el chat de IA si está cerrado y ocultar el botón flotante
+            const panel = document.getElementById('ai-tutor-panel');
+            const floatingBtn = document.getElementById('ai-tutor-floating-btn');
+            panel.classList.remove('hidden');
+            floatingBtn.classList.add('hidden');
+
+            appendChatMessage("Estudiante", `✨ ¿Me explicas por qué fallé la pregunta técnica del examen de la semana ${state.currentWeek}?`, "self-end bg-gold/10 text-white border border-gold/20");
+
+            const loadingId = appendChatMessage("Ing. Yurgen", "Consultando la norma técnica de la falla... ✨", "self-start bg-navy-light/40 text-slate-400 border border-slate-800/80 animate-pulse");
+
+            try {
+                const systemPrompt = "Eres el Ingeniero Yurgen, Asesor Técnico Principal de Klinsmann Academy. Tu misión es instruir y guiar a los alumnos en el campo de la electricidad residencial bajo los estándares más estrictos del National Electrical Code (NEC).";
+                const query = `El estudiante contestó erróneamente: '${wrongAnswer}' a la pregunta: '${quiz.question}'. La respuesta correcta era: '${rightAnswer}'. Explícale técnicamente por qué su concepto es erróneo, qué riesgos físicos de seguridad real conlleva su error en una instalación real, y fundamenta con total detalle la respuesta correcta citando el artículo del NEC aplicable.`;
+                
+                const response = await callGemini(query, systemPrompt);
+                removeChatMessage(loadingId);
+                appendChatMessage("Ing. Yurgen", response, "self-start bg-navy-light/60 text-slate-200 border border-slate-800");
+            } catch (error) {
+                removeChatMessage(loadingId);
+                appendChatMessage("Sistema", error.message, "self-start bg-red-950/40 text-red-300 border border-red-800/50");
+            }
+        }
+
+        // ==================== GENERADOR DE DESAFÍOS DE IA (SEMANAS 5-12) ====================
+        let currentChallengeAnswer = "";
+
+        async function generateAiChallenge() {
+            const allWeeks = curriculum.flatMap(m => m.weeks);
+            const currentWeekData = allWeeks.find(w => w.id === state.currentWeek);
+
+            const btn = document.getElementById('btn-generate-challenge');
+            btn.disabled = true;
+            btn.innerText = "Diseñando Fallo... ✨";
+
+            const box = document.getElementById('ai-challenge-box');
+            box.classList.remove('hidden');
+
+            const textEl = document.getElementById('ai-challenge-text');
+            textEl.className = "text-xs text-slate-500 italic animate-pulse";
+            textEl.innerText = "El Ingeniero Yurgen de IA está planteando un escenario residencial real basado en las directrices de esta semana...";
+
+            document.getElementById('ai-challenge-solution').value = "";
+            document.getElementById('ai-challenge-feedback').classList.add('hidden');
+
+            try {
+                const systemPrompt = "Eres el Ingeniero Yurgen, experto en auditoría de obra residencial y docente técnico. Escribe exclusivamente un párrafo (máximo 140 palabras) de un informe de campo donde se detalla una falla de instalación eléctrica oculta en un hogar relacionada estrechamente con el tema de la semana.";
+                const query = `Crea un desafío de diagnóstico de falla residencial basado estrictamente en el tema: '${currentWeekData.title}' y el objetivo formativo de la semana: '${currentWeekData.objective}'. Describe el síntoma reportado por el propietario, las mediciones físicas en Voltios u Ohmios arrojadas por el multímetro de campo, y finaliza preguntando al estudiante de qué se trata y cómo repararlo de forma segura.`;
+
+                const challenge = await callGemini(query, systemPrompt);
+                currentChallengeAnswer = challenge;
+
+                textEl.className = "text-xs text-slate-300 leading-relaxed italic";
+                textEl.innerText = challenge;
+            } catch (error) {
+                textEl.className = "text-xs text-red-400 font-bold";
+                textEl.innerText = error.message;
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = "Generar Caso Técnico ✨";
+            }
+        }
+
+        async function evaluateAiSolution() {
+            const solutionText = document.getElementById('ai-challenge-solution').value.trim();
+            if (!solutionText) {
+                alert("Escribe primero tu propuesta de diagnóstico y reparación en el cuadro de texto.");
+                return;
+            }
+
+            const btn = document.getElementById('btn-eval-solution');
+            btn.disabled = true;
+            btn.innerText = "Auditando Procedimiento... ✨";
+
+            const feedback = document.getElementById('ai-challenge-feedback');
+            feedback.classList.remove('hidden');
+            feedback.innerHTML = `<p class="text-slate-400 animate-pulse text-center">La Inteligencia Artificial está evaluando la seguridad del procedimiento propuesto bajo la norma NEC... ✨</p>`;
+
+            try {
+                const systemPrompt = "Eres el Ingeniero Yurgen, Asesor Técnico Principal de Klinsmann Academy. Audita de forma estricta, técnica e instructiva la solución de reparación del alumno.";
+                const query = `El caso planteado fue: '${currentChallengeAnswer}'. El estudiante propuso esta solución de reparación: '${solutionText}'. Audita si su diagnóstico es correcto, si los pasos de reparación respetan el EPP y los protocolos de seguridad de vida, y si cumple con la normativa NEC de la materia. Asígnale una calificación clara de 0 a 100 basada rigurosamente en la viabilidad técnica y seguridad industrial de su propuesta, y dale una justificación instructiva.`;
+
+                const response = await callGemini(query, systemPrompt);
+                feedback.innerHTML = `
+                    <div class="border-b border-slate-800 pb-2 mb-2 flex justify-between items-center">
+                        <span class="text-[9px] text-gold font-black uppercase tracking-widest">Dictamen Técnico de IA</span>
+                        <span class="bg-gold/10 text-gold font-bold px-2 py-0.5 rounded text-[10px] border border-gold/20">Auditoría Klinsmann</span>
+                    </div>
+                    <p class="text-slate-200 leading-relaxed whitespace-pre-line">${response}</p>
+                `;
+            } catch (error) {
+                feedback.innerHTML = `<p class="text-red-400 font-bold">${error.message}</p>`;
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Auditar Solución con IA ✨";
+            }
+        }
+
+        function clearAiChallenge() {
+            document.getElementById('ai-challenge-box').classList.add('hidden');
+            document.getElementById('ai-challenge-solution').value = "";
+            document.getElementById('ai-challenge-feedback').classList.add('hidden');
+            currentChallengeAnswer = "";
+        }
+
+        // ==================== EXÁMENES (CONTROL DE CALIDAD) ====================
+        function setupQuiz(quizData) {
+            const questionBox = document.getElementById('exam-question');
+            const optionsBox = document.getElementById('exam-options-box');
+            const feedback = document.getElementById('exam-feedback');
+            const submitBtn = document.getElementById('btn-submit-exam');
+
+            feedback.classList.add('hidden');
+            submitBtn.disabled = true;
+
+            questionBox.innerText = quizData.question;
+            optionsBox.innerHTML = '';
+
+            quizData.options.forEach((option, idx) => {
+                const optBtn = document.createElement('button');
+                optBtn.className = "w-full text-left p-3 rounded-lg border border-slate-800 text-xs font-semibold bg-slate-950 text-slate-300 flex items-center gap-3 hover:border-gold/40 transition-all";
+                optBtn.onclick = () => selectQuizOption(idx, quizData);
+                optBtn.id = `quiz-opt-${idx}`;
+                optBtn.innerHTML = `
+                    <span id="bullet-opt-${idx}" class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] bg-slate-800 text-slate-400 font-black">
+                        ${String.fromCharCode(65 + idx)}
+                    </span>
+                    <span>${option}</span>
+                `;
+                optionsBox.appendChild(optBtn);
+            });
+        }
+
+        function selectQuizOption(idx, quizData) {
+            state.selectedQuizOption = idx;
+            quizData.options.forEach((_, optIdx) => {
+                const btn = document.getElementById(`quiz-opt-${optIdx}`);
+                const bullet = document.getElementById(`bullet-opt-${optIdx}`);
+                if (optIdx === idx) {
+                    btn.className = "w-full text-left p-3 rounded-lg border border-gold text-xs font-black bg-gold/5 text-white flex items-center gap-3 transition-all";
+                    bullet.className = "w-5 h-5 rounded-full flex items-center justify-center text-[10px] bg-gold text-navy font-black shadow";
+                } else {
+                    btn.className = "w-full text-left p-3 rounded-lg border border-slate-800 text-xs font-semibold bg-slate-950 text-slate-300 flex items-center gap-3 transition-all";
+                    bullet.className = "w-5 h-5 rounded-full flex items-center justify-center text-[10px] bg-slate-800 text-slate-400 font-black";
+                }
+            });
+            document.getElementById('btn-submit-exam').disabled = false;
+        }
+
+        function submitExam() {
+            const allWeeks = curriculum.flatMap(m => m.weeks);
+            const currentWeekData = allWeeks.find(w => w.id === state.currentWeek);
+            const quiz = currentWeekData.quiz;
+
+            const isCorrect = state.selectedQuizOption === quiz.answer;
+            const feedback = document.getElementById('exam-feedback');
+            feedback.classList.remove('hidden');
+
+            if (isCorrect) {
+                feedback.className = "p-4 rounded-xl text-center space-y-2 border bg-green-950/40 border-green-800 text-green-300 text-xs";
+                
+                let actionBtn = '';
+                if (state.currentWeek < 12) {
+                    actionBtn = `
+                        <button onclick="unlockNextWeek()" class="mt-2 bg-green-600 hover:bg-green-500 text-white font-black text-[10px] py-1.5 px-4 rounded uppercase tracking-wider transition-all inline-block">
+                            Siguiente Semana &gt;
+                        </button>
+                    `;
+                }
+
+                feedback.innerHTML = `
+                    <p class="font-black text-sm uppercase">✓ EXAMEN APROBADO CON ÉXITO</p>
+                    <p class="text-slate-300 mt-1">${quiz.reason}</p>
+                    ${actionBtn}
+                `;
+
+                // Agregar semana al estado desbloqueado
+                if (!state.unlocked.includes(state.currentWeek + 1)) {
+                    state.unlocked.push(state.currentWeek + 1);
+                }
+            } else {
+                feedback.className = "p-4 rounded-xl text-center space-y-3 border bg-red-950/40 border-red-800 text-red-300 text-xs flex flex-col items-center justify-center";
+                feedback.innerHTML = `
+                    <p class="font-black text-sm uppercase">❌ EVALUACIÓN RECHAZADA</p>
+                    <p class="text-slate-300 mt-1">Has violado una norma de seguridad eléctrica o un artículo específico del NEC. Revisa la documentación teórica para volver a intentarlo.</p>
+                    <button onclick="explainExamWithAi()" class="mt-2 bg-navy border border-gold text-gold hover:bg-gold/10 font-black text-[10px] py-2 px-4 rounded-xl uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 shadow-md shadow-gold/5">
+                        ✨ Explicar Falla con IA
+                    </button>
+                `;
+            }
+        }
+
+        function unlockNextWeek() {
+            const nextWeekId = state.currentWeek + 1;
+            
+            // Actualizar interfaz
+            const progressPct = ((nextWeekId / 12) * 100).toFixed(2);
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('progress-indicator').innerText = `${nextWeekId} / 12 Módulos`;
+
+            // Cambiar de mes si corresponde
+            const targetMonth = Math.ceil(nextWeekId / 4);
+            switchMonth(targetMonth);
+            selectWeek(nextWeekId);
+        }
+
+        // ==================== PASARELA DE COMPRA ====================
+        function openCheckoutModal() {
+            document.getElementById('checkout-modal').classList.remove('hidden');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+        }
+
+        function processSimulatedPayment() {
+            const name = document.getElementById('checkout-name').value;
+            const email = document.getElementById('checkout-email').value;
+
+            if (!name || !email) {
+                alert("Completa tu información para simular la pre-inscripción.");
+                return;
+            }
+
+            state.unlocked = [1,2,3,4,5,6,7,8,9,10,11,12];
+            closeCheckoutModal();
+
+            // Esconder banner promocional
+            document.getElementById('promo-banner').classList.add('hidden');
+
+            renderWeeksSidebar();
+            alert(`¡Excelente decisión, ${name}! Tu pago de $299 USD ha sido validado correctamente en el entorno de pruebas de Klinsmann Academy. Se han liberado las 12 semanas formativas de tu plan de estudios de forma permanente.`);
+        }
+
+        // --- INICIALIZACIÓN ---
+        window.onload = () => {
+            switchMonth(1);
+        };
+    </script>
+</body>
+</html>
